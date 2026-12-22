@@ -16,6 +16,9 @@ jobs:
         with: { distribution: temurin, java-version: '21' }
       - name: Prepare app and tools
         run: |
+          # this folder name ends in a space, so it was lost when the repo was copied on Windows
+          git clone -q --depth 1 https://github.com/alialsaffarcodexals/Flux "$RUNNER_TEMP/orig"
+          cp -R "$RUNNER_TEMP/orig/Flux/Features/Requests-Seeker " Flux/Features/
           python3 ci/patch.py
           (cd ci && npm init -y >/dev/null && npm i --silent firebase-admin@13 firebase-tools@14)
           xcodebuild -version; xcrun simctl list devices available | grep -E "^--|iPhone 16" 
